@@ -1,7 +1,7 @@
 FROM bitnami/kubectl AS kubectl
 
 FROM ghcr.io/actions/actions-runner:latest
-# FROM ghcr.io/actions/actions-runner:2.330.0
+# FROM ghcr.io/actions/actions-runner:2.333.0
 
 ENV TZ="Europe/Riga"
 
