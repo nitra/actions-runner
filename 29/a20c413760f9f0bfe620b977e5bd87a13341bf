@@ -1,0 +1,16 @@
+Dockerfile
+  h_9e4b254ff59432 2
+ya.Dockerfile
+  h_9e4b254ff59432 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "29a20c413760f9f0bfe620b977e5bd87a13341bf",
+  "prompts": {},
+  "humans": {
+    "h_9e4b254ff59432": {
+      "author": "Vitalii Tverdokhlib"
+    }
+  }
+}
