@@ -1,5 +1,10 @@
 {
   "scripts": {
     "ya-build": "docker build -t t1  -f ya.Dockerfile ."
+  },
+  "devDependencies": {
+    "@7n/rules": "^1.37.0",
+    "@7n/rules-ci-github": "^1.9.0",
+    "@7n/rules-lang-js": "^0.10.0"
   }
 }
