@@ -1,0 +1,19 @@
+Dockerfile
+  s_a5fc07e05c1779::t_10f117681fbe58 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e75a3f9fb1e509cad159282458418a88488d4cfe",
+  "prompts": {},
+  "sessions": {
+    "s_a5fc07e05c1779": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a03941-38fd-7570-b2eb-5866d92f2817",
+        "model": "gpt-5.6-terra"
+      },
+      "human_author": "vitaliytv <v@nitra.ai>"
+    }
+  }
+}
