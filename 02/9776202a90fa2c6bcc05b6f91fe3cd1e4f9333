@@ -1,0 +1,28 @@
+Dockerfile
+  s_a5fc07e05c1779::t_c209db9b6648ca 6-7,43-52
+  s_d527cd0e8b6b42::t_513cc96ca67fba 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "029776202a90fa2c6bcc05b6f91fe3cd1e4f9333",
+  "prompts": {},
+  "sessions": {
+    "s_a5fc07e05c1779": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a03941-38fd-7570-b2eb-5866d92f2817",
+        "model": "gpt-5.6-terra"
+      },
+      "human_author": "vitaliytv <v@nitra.ai>"
+    },
+    "s_d527cd0e8b6b42": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a6f431f8-11ec-413c-b772-3f4026203d9e",
+        "model": "claude-sonnet-5"
+      },
+      "human_author": "vitaliytv <v@nitra.ai>"
+    }
+  }
+}
