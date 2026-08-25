@@ -25,6 +25,7 @@ RUN echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] http://packages.c
 RUN sudo apt update && \
     sudo apt-get install -y \
     nodejs \
+    oras \
     zip \
     # npm \
     tzdata \
