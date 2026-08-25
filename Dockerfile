@@ -3,6 +3,8 @@ FROM ghcr.io/actions/actions-runner:2.336.0
 
 ENV TZ="Europe/Riga"
 
+ARG ORAS_VERSION=1.3.3
+
 # SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # # webpack 4 - doesn't support node 18.
@@ -25,7 +27,6 @@ RUN echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] http://packages.c
 RUN sudo apt update && \
     sudo apt-get install -y \
     nodejs \
-    oras \
     zip \
     # npm \
     tzdata \
@@ -38,6 +39,17 @@ RUN sudo apt update && \
 #     libodbc1 \
 #     git-lfs \
 #     # https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
+
+RUN cd /tmp && \
+    oras_arch="$(dpkg --print-architecture)" && \
+    oras_archive="oras_${ORAS_VERSION}_linux_${oras_arch}.tar.gz" && \
+    curl -fsSLO "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/${oras_archive}" && \
+    curl -fsSLO "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_checksums.txt" && \
+    grep " ${oras_archive}$" "oras_${ORAS_VERSION}_checksums.txt" > oras.checksum && \
+    sha256sum -c oras.checksum && \
+    tar -zxf "${oras_archive}" -C /tmp oras && \
+    sudo install -m 0755 /tmp/oras /usr/local/bin/oras && \
+    rm -f "${oras_archive}" "oras_${ORAS_VERSION}_checksums.txt" oras.checksum oras
 
 #     qemu \
 
