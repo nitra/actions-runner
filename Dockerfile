@@ -1,5 +1,5 @@
-FROM ghcr.io/actions/actions-runner:latest
-# FROM ghcr.io/actions/actions-runner:2.334.0
+# FROM ghcr.io/actions/actions-runner:latest
+FROM ghcr.io/actions/actions-runner:2.336.0
 
 ENV TZ="Europe/Riga"
 
