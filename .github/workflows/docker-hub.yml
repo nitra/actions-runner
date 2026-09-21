@@ -53,17 +53,20 @@ jobs:
         run: |
           docker context create builders
 
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
       - name: Set up Docker Buildx
         id: buildx
-        uses: docker/setup-buildx-action@v1
+        uses: docker/setup-buildx-action@v3
         with:
           version: latest
           endpoint: builders
 
-      - name: build and push amd64
+      - name: Build and push multi-platform image
         run: |
           docker buildx build . \
-          --platform linux/amd64 \
+          --platform linux/amd64,linux/arm64 \
           --tag nitra/actions-runner:latest \
           --tag "nitra/actions-runner:${GITHUB_SHA::8}" \
           --push
