@@ -12,9 +12,9 @@ ARG ORAS_VERSION=1.3.3
 
 RUN sudo apt update && sudo apt install -y apt-transport-https ca-certificates curl gnupg
 
-# Node 24
+# Node 26
 RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
-RUN echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list
+RUN echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_26.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list
 
 # # Install:
 # # yarn, google-cloud-sdk
