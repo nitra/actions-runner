@@ -4,6 +4,9 @@ FROM ghcr.io/actions/actions-runner:2.337.0
 ENV TZ="Europe/Riga"
 
 ARG ORAS_VERSION=1.3.3
+ARG RULES_RELEASE_ID=01a21d14-ee5d-7642-9e10-2cfd47fc8cd0
+
+ENV PATH="/home/runner/.bun/bin:/home/runner/.cache/@7n/rules/bin:${PATH}"
 
 # SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -57,6 +60,24 @@ RUN cd /tmp && \
 # && \
 RUN sudo npm install -g corepack
 RUN curl -fsSL https://bun.com/install | bash
+
+# rules CLI and the pinned tools used by rules lint on self-hosted runners.
+USER root
+RUN rules_arch="$(dpkg --print-architecture)" && \
+    case "${rules_arch}" in \
+      amd64) rules_target=x86_64-unknown-linux-gnu; rules_sha=00f842c3cd82d16d9b04d60011c01a29f13175c8aa0ae7262460f0ffd650821e ;; \
+      arm64) rules_target=aarch64-unknown-linux-gnu; rules_sha=7c18978f20e54e20bc1523981b6049b9789880c55b93eda2b785aaf2712a2bcf ;; \
+      *) echo "Unsupported rules architecture: ${rules_arch}" >&2; exit 1 ;; \
+    esac && \
+    curl -fsSL "https://7n.ai/artifacts/rules-cli-release/${RULES_RELEASE_ID}/rules-cli-${rules_target}.tar.gz" -o /tmp/rules-cli.tar.gz && \
+    echo "${rules_sha}  /tmp/rules-cli.tar.gz" > /tmp/rules-cli.sha256 && \
+    sha256sum -c /tmp/rules-cli.sha256 && \
+    tar -xzf /tmp/rules-cli.tar.gz -C /tmp rules-cli && \
+    install -m 0755 /tmp/rules-cli /usr/local/bin/rules && \
+    rm /tmp/rules-cli /tmp/rules-cli.tar.gz /tmp/rules-cli.sha256
+USER 1001
+RUN rules tools ensure actionlint rumdl oxfmt v8r && \
+    rules --version && actionlint -version && rumdl --version && oxfmt --version && v8r --version
 
 # RUN node --version && npm --version
 # додаємо depcheck щоб швидше запускався
